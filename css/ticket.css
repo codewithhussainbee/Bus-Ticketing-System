@@ -1,0 +1,101 @@
+.ticket-container {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 550px;
+    margin: 3rem auto;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.ticket-banner {
+    background: var(--dark);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ticket-banner h2 {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+.status-tag {
+    background: var(--success);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.ticket-info-body {
+    padding: 2rem;
+    position: relative;
+}
+
+.ticket-grid-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.ticket-grid-row:last-of-type {
+    border-bottom: none;
+}
+
+.ticket-grid-row span {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.ticket-grid-row strong {
+    color: var(--dark);
+    font-size: 1rem;
+}
+
+.barcode-area {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px dashed #cbd5e1;
+}
+
+.barcode-mock-icon {
+    font-size: 4.5rem;
+    color: var(--dark);
+    line-height: 1;
+}
+
+.barcode-area p {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+    letter-spacing: 1px;
+}
+
+.ticket-actions {
+    background: #f8fafc;
+    padding: 1.25rem 2rem;
+    display: flex;
+    gap: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+/* PRINT MEDIA OVERRIDE */
+@media print {
+    header, footer, .ticket-actions, .btn {
+        display: none !important;
+    }
+    body {
+        background: white;
+    }
+    .ticket-container {
+        box-shadow: none;
+        margin: 0;
+        border: none;
+    }
+}

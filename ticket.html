@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Your E-Ticket</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .t-wrap { border: 2px dashed #94a3b8; background: white; padding: 2rem; border-radius: var(--radius); max-width: 500px; margin: 2rem auto; }
+        .row-item { display:flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <header><nav class="navbar"><a href="index.html" class="logo">Bus<span>Ticket</span></a></nav></header>
+    <main class="container">
+        <div class="t-wrap">
+            <h2 style="color:var(--success); text-align:center;">✓ Booking Confirmed</h2><br>
+            <div id="ticketReceipt"></div><br>
+            <button class="btn btn-primary btn-full" onclick="window.print()">Print E-Ticket</button>
+            <a href="index.html" class="btn btn-outline btn-full" style="margin-top:0.5rem; color:var(--dark)">Book Another Journey</a>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script>
+        const history = BusSys.get('history');
+        const activeTicket = history[history.length - 1]; // Pull latest ticket item
+        const booking = BusSys.get('booking');
+
+        document.getElementById('ticketReceipt').innerHTML = `
+            <div class="row-item"><span>Ticket Ref:</span><strong>${activeTicket.id}</strong></div>
+            <div class="row-item"><span>Route:</span><strong>${activeTicket.route}</strong></div>
+            <div class="row-item"><span>Date:</span><strong>${activeTicket.date}</strong></div>
+            <div class="row-item"><span>Passenger:</span><strong>${booking.passengerName}</strong></div>
+            <div class="row-item"><span>Seats:</span><strong>${activeTicket.seats}</strong></div>
+            <div class="row-item"><span>Price:</span><strong>$${activeTicket.price}</strong></div>
+        `;
+    </script>
+</body>
+</html>

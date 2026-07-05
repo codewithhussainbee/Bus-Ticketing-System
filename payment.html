@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Secure Payment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header><nav class="navbar"><a href="index.html" class="logo">Bus<span>Ticket</span></a></nav></header>
+    <main class="container">
+        <div class="card">
+            <h2>Checkout Authorization</h2><br>
+            <h3 style="margin-bottom:1rem">Total Amount: $<span id="payAmt"></span></h3>
+            <form id="payForm">
+                <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678" required></div>
+                <button type="submit" class="btn btn-success btn-full">Pay Now Securely</button>
+            </form>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+</html>

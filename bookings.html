@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Booking History</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        table { width:100%; border-collapse:collapse; background:white; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #f1f5f9; }
+    </style>
+</head>
+<body>
+    <header><nav class="navbar"><a href="index.html" class="logo">Bus<span>Ticket</span></a></nav></header>
+    <main class="container">
+        <h2>Your Booking Log</h2><br>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Journey</th><th>Date</th><th>Seats</th><th>Paid</th></tr>
+            </thead>
+            <tbody id="historyRows"></tbody>
+        </table>
+    </main>
+    <script src="js/app.js"></script>
+    <script>
+        const history = BusSys.get('history') || [];
+        const container = document.getElementById('historyRows');
+        if(!history.length) {
+            container.innerHTML = `<tr><td colspan="5" style="text-align:center;">No previous trips logged.</td></tr>`;
+        } else {
+            history.forEach(t => {
+                container.innerHTML += `<tr><td>${t.id}</td><td>${t.route}</td><td>${t.date}</td><td>${t.seats}</td><td>$${t.price}</td></tr>`;
+            });
+        }
+    </script>
+</body>
+</html>

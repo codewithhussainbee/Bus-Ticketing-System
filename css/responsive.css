@@ -1,0 +1,60 @@
+/* TABLET BROWSING LAYOUT DISPATCHES */
+@media (max-width: 992px) {
+    .container {
+        padding: 1.5rem 1rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* SMARTPHONE SCREEN LAYOUT OVERRIDES */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.25rem 1rem;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 1.25rem;
+    }
+
+    .auth-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .auth-buttons .btn {
+        flex: 1;
+        max-width: 150px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .card, .payment-card, .ticket-container, .seat-selection-card {
+        padding: 1.5rem;
+        margin: 1rem auto;
+    }
+
+    .card-input-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ticket-actions {
+        flex-direction: column;
+        padding: 1rem 1.5rem;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

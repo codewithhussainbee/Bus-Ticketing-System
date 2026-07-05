@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Select Seats</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; max-width: 320px; margin: 2rem auto; }
+        .grid div:nth-child(4n+2) { margin-right: 1.5rem; }
+        .seat { height: 40px; background: #e2e8f0; border: 2px solid #cbd5e1; border-radius: 6px; text-align: center; line-height: 36px; cursor: pointer; font-weight: bold; }
+        .seat.selected { background: var(--primary); color: white; border-color: var(--primary-hover); }
+    </style>
+</head>
+<body>
+    <header><nav class="navbar"><a href="index.html" class="logo">Bus<span>Ticket</span></a></nav></header>
+    <main class="container">
+        <div class="card" style="max-width: 500px;">
+            <h2 style="text-align:center;">Select Layout Seats</h2>
+            <div class="grid" id="seatGrid"></div>
+            <p>Selected Seats: <span id="seatsDisplay">None</span></p>
+            <p style="margin-bottom: 1.5rem;">Total Cost: <strong>$<span id="costDisplay">0</span></strong></p>
+            <button class="btn btn-primary btn-full" onclick="confirmSeats()">Proceed Details</button>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="js/seats.js"></script>
+</body>
+</html>
